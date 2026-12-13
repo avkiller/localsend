@@ -46,6 +46,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      # TODO: Remove once subosito/flutter-action#409 is released (Git for Windows no longer ships unzip, actions/runner-images#15504)
+      - name: Install unzip
+        run: choco install unzip --no-progress -y
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -83,7 +86,7 @@ jobs:
         working-directory: app
         run: |
           # New-Item -ItemType Directory -Force -Path "${{ github.workspace }}\build\cargokit_temp"
-          flutter build windows -v
+          flutter build windows
 
 
       - name: Create empty settings.json
